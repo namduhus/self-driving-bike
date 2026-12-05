@@ -2,7 +2,13 @@
 
 [English README](README.md)
 
-조건부 플로우 매칭 모델이 앞으로 5초 동안 달릴 경로 후보 20개를 제안하면 순환 신경망 제어기가 선택된 경로를 따라 50 Hz로 조향과 속도를 제어합니다. 경로 판단 모델은 자전거 탑승자의 주행 기록으로 학습했고 주행 제어 모델은 Isaac Sim에서 교사 정책을 증류해 학습했습니다. 두 모델 모두 CPU에서 실행할 수 있습니다. [경로 판단 모델](https://huggingface.co/namduhus/self-driving-bike-flow-planner) · [주행 제어 모델](https://huggingface.co/namduhus/self-driving-bike-gru-controller)
+조건부 플로우 매칭 모델이 앞으로 5초 동안 달릴 경로 후보 20개를 제안하면 순환 신경망 제어기가 선택된 경로를 따라 50 Hz로 조향과 속도를 제어합니다. 두 모델 모두 CPU에서 실행할 수 있습니다. [경로 판단 모델](https://huggingface.co/namduhus/self-driving-bike-flow-planner) · [주행 제어 모델](https://huggingface.co/namduhus/self-driving-bike-gru-controller)
+
+## 두 모델의 학습 방식
+
+**경로 판단 모델(Flow Planner)**은 Stanford Drone Dataset의 자전거 주행 기록으로 오프라인 행동 복제를 학습합니다. 각 시범에서 입력은 주변 지도, 최근 움직임, 주변 객체와 목표 지점이고, 모방 대상은 탑승자가 이후 5초 동안 실제로 달린 경로입니다. 조건부 플로우 매칭 학습에서는 가우시안 잡음과 정규화한 경로 사이를 무작위로 뽑은 흐름 시간에 따라 선형 보간합니다. 모델이 예측한 흐름 속도와 목표값(경로에서 잡음을 뺀 값) 사이의 평균제곱오차를 최소화합니다. 추론할 때는 같은 장면에서 잡음 표본 20개를 뽑아 각각 오일러 방법으로 10단계 적분해 후보 경로 20개를 생성합니다.
+
+**주행 제어 모델(GRU)**은 Isaac Sim에서 PPO(Proximal Policy Optimization)로 학습한 교사 정책을 DAgger 방식으로 증류한 학생 정책입니다. 학습 중에는 학생이 자전거를 직접 제어하고, 교사는 학생이 방문한 각 상태에서 시뮬레이터 정보로 목표 조향·속도 명령을 계산합니다. 매 반복마다 방금 수집한 주행 데이터로 학생의 명령과 교사의 목표 명령 사이의 평균제곱오차를 줄입니다.
 
 ## 캠퍼스 주행 평가
 
@@ -38,8 +44,8 @@ uv sync --locked --python 3.12
 Hugging Face에서 공개 모델 두 개를 받은 뒤 예제 입력으로 추론합니다.
 
 ```bash
-uvx --from huggingface_hub hf download namduhus/self-driving-bike-flow-planner --revision dceea0a3f74bafd26b66912abd2f16bd854b432e --local-dir models/self-driving-bike-flow-planner
-uvx --from huggingface_hub hf download namduhus/self-driving-bike-gru-controller --revision 46015b00a3b0a8d1ea22e2f644765fcc32f4d60d --local-dir models/self-driving-bike-gru-controller
+uvx --from huggingface_hub hf download namduhus/self-driving-bike-flow-planner --revision 8a73fec36ab2aa77a74b79fd28c5b4aa4d0e46e7 --local-dir models/self-driving-bike-flow-planner
+uvx --from huggingface_hub hf download namduhus/self-driving-bike-gru-controller --revision 832290ad485fb94aa1ef12911841b6cc7e4c3518 --local-dir models/self-driving-bike-gru-controller
 uv run python scripts/infer_planner.py
 uv run python scripts/infer_controller.py
 ```

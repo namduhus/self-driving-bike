@@ -2,7 +2,13 @@
 
 [한국어 README](README.ko.md)
 
-A conditional flow matching planner proposes 20 paths for the next five seconds. A recurrent controller follows the selected path by issuing steering and speed commands at 50 Hz. The planner learned from recorded cyclist trajectories, and the controller was distilled from a teacher policy in Isaac Sim. Both models run on CPU. [Flow planner](https://huggingface.co/namduhus/self-driving-bike-flow-planner) · [GRU controller](https://huggingface.co/namduhus/self-driving-bike-gru-controller)
+A conditional flow matching planner proposes 20 paths for the next five seconds. A recurrent controller follows the selected path by issuing steering and speed commands at 50 Hz. Both models run on CPU. [Flow planner](https://huggingface.co/namduhus/self-driving-bike-flow-planner) · [GRU controller](https://huggingface.co/namduhus/self-driving-bike-gru-controller)
+
+## How the models learn
+
+**Flow planner.** The planner learns through offline behavior cloning from the Stanford Drone Dataset. Each demonstration pairs the local map, recent motion, nearby agents and goal with the cyclist’s recorded path over the next five seconds. For conditional flow matching, we interpolate between Gaussian noise and the normalized path at a randomly sampled flow time. The model minimizes the mean squared error between its predicted flow velocity and the target velocity (the path minus the noise). At inference, it draws 20 independent noise samples for the same scene and integrates each for 10 Euler steps to produce 20 candidate paths.
+
+**GRU controller.** We trained a teacher policy with Proximal Policy Optimization (PPO) in Isaac Sim, then trained the GRU student through DAgger-style on-policy distillation. The student drove the simulated bicycle. At each state it visited, the teacher supplied target steering and speed commands using the simulator state. Each iteration used the latest rollouts to minimize the mean squared error between the student’s commands and the teacher’s targets.
 
 ## Campus evaluation
 
@@ -38,8 +44,8 @@ uv sync --locked --python 3.12
 Download the two public model revisions and run their synthetic-input examples:
 
 ```bash
-uvx --from huggingface_hub hf download namduhus/self-driving-bike-flow-planner --revision dceea0a3f74bafd26b66912abd2f16bd854b432e --local-dir models/self-driving-bike-flow-planner
-uvx --from huggingface_hub hf download namduhus/self-driving-bike-gru-controller --revision 46015b00a3b0a8d1ea22e2f644765fcc32f4d60d --local-dir models/self-driving-bike-gru-controller
+uvx --from huggingface_hub hf download namduhus/self-driving-bike-flow-planner --revision 8a73fec36ab2aa77a74b79fd28c5b4aa4d0e46e7 --local-dir models/self-driving-bike-flow-planner
+uvx --from huggingface_hub hf download namduhus/self-driving-bike-gru-controller --revision 832290ad485fb94aa1ef12911841b6cc7e4c3518 --local-dir models/self-driving-bike-gru-controller
 uv run python scripts/infer_planner.py
 uv run python scripts/infer_controller.py
 ```
