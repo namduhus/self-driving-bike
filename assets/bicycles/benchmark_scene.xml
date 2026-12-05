@@ -1,0 +1,11 @@
+<mujoco model="benchmark_scene">
+<!--
+  Meijaard et al. 2007 benchmark (탑승자 85 kg 포함) 장면. 자전거 정의는 benchmark.xml에 있다.
+-->
+  <include file="benchmark.xml"/>
+  <visual><global offwidth="1280" offheight="720"/></visual>
+  <worldbody>
+    <light pos="0 0 6" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 1" rgba="0.85 0.85 0.82 1" friction="2.0 0 0" condim="3" solref="0.002 1" solimp="0.95 0.99 0.001 0.5 2"/>
+  </worldbody>
+</mujoco>

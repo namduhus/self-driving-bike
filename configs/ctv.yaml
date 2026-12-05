@@ -1,0 +1,11 @@
+name: ctv_windows
+sdd_config: configs/sdd.yaml
+data:
+  root: data/raw/CTV_Dataset_v2
+  scenario_index: data/processed/ctv/scenario_index.json
+  fps: 29.97
+  max_gap_frames: 15
+  area_extent_m:
+  - 80.0
+  - 40.0
+output_dir: data/processed/ctv_v2

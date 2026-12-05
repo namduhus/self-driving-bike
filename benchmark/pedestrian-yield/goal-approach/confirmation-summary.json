@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "episodes": 22,
+    "close": 4,
+    "arrived": 22,
+    "falls": 0,
+    "task_terminations": 0,
+    "timeouts": 0,
+    "mean_off_map_fraction": 0.0292221460831271,
+    "first_encounter_audit": {
+      "no_clear_candidate": 2,
+      "goal_approach": 2
+    },
+    "first_encounter_during_approach": 3,
+    "triggers": 0,
+    "detour_decisions": 0,
+    "detour_episodes": 0
+  },
+  "approach": {
+    "episodes": 22,
+    "close": 4,
+    "arrived": 22,
+    "falls": 0,
+    "task_terminations": 0,
+    "timeouts": 0,
+    "mean_off_map_fraction": 0.02921823217858984,
+    "first_encounter_audit": {
+      "no_clear_candidate": 2,
+      "goal_approach": 2
+    },
+    "first_encounter_during_approach": 3,
+    "triggers": 32,
+    "detour_decisions": 11,
+    "detour_episodes": 3
+  },
+  "paired": {
+    "resolved": 0,
+    "introduced": 0,
+    "both_arrived": 22,
+    "mean_extra_seconds": -0.01181818181818181,
+    "historical_near_agreement": 20
+  }
+}

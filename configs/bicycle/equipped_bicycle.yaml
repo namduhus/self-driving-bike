@@ -1,0 +1,13 @@
+# 캠퍼스 평가용 무인 전기자전거. 장비를 장착 순서대로 기본 차체에 더한다.
+# 장비 질량(kg)과 위치(m)는 시뮬레이션 가정값이다. B는 뒷차체, H는 조향부다.
+base: configs/bicycle/base_bicycle.yaml
+equipment:
+  - {name: compute, body: B, mass: 1.0, x: 1.14, height: 0.56}
+  - {name: perception, body: B, mass: 0.8, x: 1.34, height: 0.66}
+  - {name: steer_motor, body: H, mass: 1.5, x: 0.9, height: 0.83}
+  - {name: stop_stand, body: B, mass: 2.0, x: 0.05, height: 0.2}
+  - {name: brake_actuator, body: B, mass: 0.4, x: 0.8, height: 0.7}
+  - {name: gnss, body: B, mass: 0.2, x: 0.25, height: 0.95}
+  - {name: lte, body: B, mass: 0.1, x: 1.08, height: 0.56}
+  - {name: estop, body: B, mass: 0.1, x: 1.14, height: 0.72}
+  - {name: radar, body: B, mass: 0.2, x: 1.32, height: 0.55}

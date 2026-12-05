@@ -1,0 +1,92 @@
+{
+  "diagnostic": {
+    "baseline": {
+      "episodes": 3,
+      "close": 3,
+      "arrived": 3,
+      "falls": 0,
+      "task_terminations": 0,
+      "timeouts": 0,
+      "mean_off_map_fraction": 0.0,
+      "first_encounter_audit": {
+        "no_clear_candidate": 3
+      },
+      "first_encounter_during_approach": 0,
+      "changed_episodes": 0,
+      "changed_replans": 0,
+      "normal_replans": 146,
+      "replans_with_outer_ped": 0
+    },
+    "radius20": {
+      "episodes": 3,
+      "close": 3,
+      "arrived": 3,
+      "falls": 0,
+      "task_terminations": 0,
+      "timeouts": 0,
+      "mean_off_map_fraction": 0.0,
+      "first_encounter_audit": {
+        "selected_path_clear_on_grid": 1,
+        "no_clear_candidate": 2
+      },
+      "first_encounter_during_approach": 0,
+      "changed_episodes": 3,
+      "changed_replans": 17,
+      "normal_replans": 151,
+      "replans_with_outer_ped": 118
+    },
+    "paired": {
+      "resolved": 0,
+      "introduced": 0,
+      "both_arrived": 3,
+      "mean_extra_seconds": 0.33333333333333276,
+      "historical_near_agreement": 3
+    }
+  },
+  "confirmation": {
+    "baseline": {
+      "episodes": 24,
+      "close": 6,
+      "arrived": 24,
+      "falls": 0,
+      "task_terminations": 0,
+      "timeouts": 0,
+      "mean_off_map_fraction": 0.005088376248965309,
+      "first_encounter_audit": {
+        "no_clear_candidate": 4,
+        "goal_approach": 1,
+        "selected_path_clear_on_grid": 1
+      },
+      "first_encounter_during_approach": 3,
+      "changed_episodes": 0,
+      "changed_replans": 0,
+      "normal_replans": 846,
+      "replans_with_outer_ped": 0
+    },
+    "radius20": {
+      "episodes": 24,
+      "close": 3,
+      "arrived": 24,
+      "falls": 0,
+      "task_terminations": 0,
+      "timeouts": 0,
+      "mean_off_map_fraction": 0.004120151880514044,
+      "first_encounter_audit": {
+        "no_clear_candidate": 2,
+        "goal_approach": 1
+      },
+      "first_encounter_during_approach": 1,
+      "changed_episodes": 7,
+      "changed_replans": 21,
+      "normal_replans": 843,
+      "replans_with_outer_ped": 701
+    },
+    "paired": {
+      "resolved": 3,
+      "introduced": 0,
+      "both_arrived": 24,
+      "mean_extra_seconds": 0.015833333333333217,
+      "historical_near_agreement": 21
+    }
+  }
+}

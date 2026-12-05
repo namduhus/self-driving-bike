@@ -1,0 +1,22 @@
+{
+  "episode": "straight_15m",
+  "termination": "path_end",
+  "checkpoint_sha256": "d4069337e8f915920e80e7ff2e3c90cd068f91ac79ba5d1eb62c8d8a43eb828e",
+  "device": "cpu",
+  "threads": 1,
+  "machine": "arm64",
+  "torch": "2.15.0",
+  "mujoco": "4.0.1",
+  "noise_seed": 1000,
+  "initial_speed_and_cap_m_s": 4.0,
+  "mean_measured_speed_m_s": 4.01390154512902,
+  "step_s": 0.02,
+  "simulation_s": 3.74,
+  "progress_m": 15.011920589017796,
+  "mean_abs_lateral_error_m": 0.015105414782536634,
+  "max_abs_lateral_error_m": 0.028276717674080246,
+  "control_calls": 187,
+  "first_call_ms": 0.627208,
+  "p95_student_ms": 0.25747875,
+  "timing_scope": "sensor read, student observation and action; excludes physics and actuator conversion"
+}

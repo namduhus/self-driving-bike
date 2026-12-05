@@ -1,0 +1,250 @@
+scene: hyang
+student: S3-GRU-vib
+steer_pd:
+  kp: 30.0
+  damping_ratio: 1.0
+steer_motor: dr
+noise_seed: 1000
+episodes:
+  v_start_m_s: 2.0
+  kappa_start_per_m: 0.1
+  min_length_m: 30.0
+  min_duration_s: 8.0
+route:
+  edge_weight: 2.0
+  edge_d0_m: 1.0
+loop:
+  hz: 4.0
+  goal_time_s: 7.5
+  goal_min_m: 8.0
+  goal_max_m: 45.0
+  near_speed_s: 1.5
+  v_min: 1.5
+  v_cap: 7.0
+  down_slew_m_s2: 1.5
+  path_ds: 0.1
+  path_extend_m: 12.0
+  min_first_m: 1.0
+  merge_time_s: 0.5
+  trail_back_m: 1.5
+  densest_k: 5
+  max_lean_rate_deg_s: 45.0
+  select: densest
+  safe_m: 1.0
+  clear_horizon_s: 3.0
+  max_off_map: 0.1
+  astar_lookahead_m: 30.0
+  astar_merge_time_s: 2.0
+  stop_dist_m: 10.0
+  stop_speed: 1.5
+  arrive_m: 2.0
+  collision_m: 0.6
+  timeout_factor: 2.0
+  timeout_extra_s: 20.0
+bicycle: configs/bicycle/equipped_bicycle.yaml
+planner_device: cpu
+modes:
+  kit_new:
+    label: 5단계 기본 (지도 입력 flow 비용 고르기 + 2차 student)
+    short: 2차 student
+    planner: configs/planner.yaml
+    loop:
+      select: cost
+baseline_cfg:
+  control_dt: 0.02
+  mjcf:
+    timestep: 0.001
+    integrator: RK4
+    wheel_shape: cylinder
+    wheel_half_width: 0.0001
+    friction: 2.0
+    solref:
+    - 0.002
+    - 1.0
+    noslip_iterations: 0
+    rear_drive_kv: 200.0
+  lqr:
+    weights:
+      phi_max_deg: 5.0
+      delta_max_deg: 10.0
+      phi_dot_max_deg_s: 30.0
+      delta_dot_max_deg_s: 60.0
+      e_psi_max_deg: 10.0
+      e_y_max_m: 0.3
+      torque_max_nm: 10.0
+    v_grid:
+      min: 1.0
+      max: 8.0
+      step: 0.1
+    kappa_preview_s: 0.3
+  speed_rule:
+    phi_limit_deg: 20.0
+    window_s: 2.0
+  bicycle: configs/bicycle/base_bicycle.yaml
+task_cfg:
+  name: path_task
+  path:
+    ds_m: 0.1
+    length_m: 170.0
+    start_straight_m: 5.0
+    straight_prob: 0.3
+    straight_length_m:
+    - 8.0
+    - 25.0
+    kappa_range_per_m:
+    - 0.02
+    - 0.5
+    turn_angle_deg:
+    - 20.0
+    - 180.0
+    max_arc_length_m: 40.0
+    ramp_m: 4.0
+  waypoints:
+    spacing_m: 1.0
+    count: 10
+  speed_max_range_m_s:
+  - 1.5
+  - 7.0
+  action:
+    mode: steer_angle
+    steer_angle_max_deg: 40.0
+    steer_torque_max_nm: 3.0
+    speed_cmd_range_m_s:
+    - 1.0
+    - 7.5
+    speed_cmd_floor_m_s: 1.5
+  drive:
+    power_w: 350.0
+    wheel_torque_max_nm: 40.0
+    brake_decel_m_s2: 3.0
+    min_speed_for_power_m_s: 0.5
+  observation_scale:
+    phi_deg: 15.0
+    delta_deg: 30.0
+    phidot_deg_s: 60.0
+    deltadot_deg_s: 180.0
+    speed_center_m_s: 4.5
+    speed_half_range_m_s: 2.5
+    e_y_m: 1.0
+    e_psi_deg: 30.0
+    waypoint_m: 10.0
+  reward:
+    progress: 1.0
+    overspeed_sq: -1.0
+    e_y_sq: -2.0
+    e_psi_sq: -0.5
+    phidot_sq: -0.5
+    action_rate_sq: -0.1
+    terminated: -10.0
+  termination:
+    phi_deg: 30.0
+    delta_deg: 60.0
+    e_y_m: 1.5
+  episode_length_s: 20.0
+  reset:
+    speed0_min_m_s: 2.0
+    phi0_deg: 6.0
+    phidot0_deg_s: 30.0
+    start:
+      fraction: 0.2
+      speed_m_s:
+      - 1.5
+      - 2.0
+      phi0_deg: 1.0
+      phidot0_deg_s: 5.0
+  steer_motor:
+    delay_steps:
+    - 0
+    - 1
+    tau_s:
+    - 0.0
+    - 0.06
+    rate_deg_s:
+    - 300.0
+    - 600.0
+  vmax_events:
+    prob: 0.7
+    kinds:
+      step: 0.3
+      ramp: 0.5
+      jitter: 0.2
+    range_m_s:
+    - 1.5
+    - 7.0
+    n_events:
+    - 1
+    - 3
+    t_first_s:
+    - 2.0
+    - 8.0
+    gap_s:
+    - 3.0
+    - 6.0
+    ramp_slope_m_s2:
+    - 0.5
+    - 3.0
+    stop_prob: 0.3
+    jitter:
+      hz: 4.0
+      step_std_m_s: 0.3
+distill_cfg:
+  variants:
+    S3-GRU-vib:
+      sensors:
+      - gyro
+      - accel
+      - steer
+      - steer_rate
+      - wheel_speed
+      history: 1
+      model: gru
+      vibration: true
+sensors_cfg:
+  mount_asset_m:
+  - 0.5
+  - 0.0
+  - 0.45
+  gravity: 9.81
+  noise:
+    gyro_deg_s: 0.07
+    gyro_bias_deg_s: 0.5
+    accel_m_s2: 0.009
+    accel_bias_m_s2: 0.2
+    steer_resolution_deg: 0.088
+    steer_deg: 0.0
+    wheel_speed_m_s: 0.02
+  vibration:
+    odr_hz: 1000
+    filter: average
+    speed_ref_m_s: 4.5
+    speed_exponent: 1.0
+    road_band_hz:
+    - 5.0
+    - 60.0
+    road_components: 12
+    road_accel_rms_m_s2:
+    - 1.0
+    - 0.6
+    - 2.0
+    road_gyro_rms_deg_s:
+    - 2.0
+    - 1.5
+    - 1.0
+    wheel_harmonics:
+    - 1
+    - 2
+    wheel_accel_amp_m_s2:
+    - 0.2
+    - 0.1
+    - 0.3
+    bump_rate_per_m: 0.02
+    bump_accel_peak_m_s2:
+    - 8.0
+    - 3.0
+    - 20.0
+    bump_gyro_peak_deg_s:
+    - 20.0
+    - 10.0
+    - 5.0
+    bump_freq_hz: 15.0
+    bump_decay_s: 0.05

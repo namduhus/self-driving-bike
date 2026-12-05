@@ -1,0 +1,48 @@
+<mujoco model="benchmark">
+<!--
+  자동 생성 파일: scripts/stage1/export_mjcf.py. 손으로 고치지 말고 스크립트를 다시 돌린다.
+  자전거: Meijaard et al. 2007 benchmark (탑승자 85 kg 포함)
+  파라미터: benchmark
+  MJCF 설정: configs/stage1/mujoco_self_stability.yaml (1-1 자기안정 검증에서 선형 Whipple 이론과 맞춘 설정)
+    바퀴 ellipsoid 반폭 0.01 m, 마찰 2.0, timestep 0.001 s, RK4
+    
+  좌표: x 전방, y 왼쪽, z 위. 원점은 기준 자세(직립, 조향 0)의 뒷바퀴 접지점
+  부호: 뒷 차체가 x축 기준 양으로 돌면 오른쪽 기울기(phi > 0). steer 관절 +delta = 오른쪽 조향
+  관절: root(자유), rear_hub(y축), steer(조향축, 수직에서 뒤로 18.00 deg), front_hub(y축)
+  제어: ctrl[0] = 뒷바퀴 목표 각속도 [rad/s] = v / rR (rR = 0.3 m). 조향 actuator 없음 (T_delta = 0)
+  전체 질량 94 kg, 정지 하중 앞 33.5 : 뒤 66.5
+  장비:
+    없음
+  측정값 보정:
+    없음
+-->
+  <compiler angle="degree" inertiafromgeom="false" autolimits="true"/>
+  <option timestep="0.001" integrator="RK4" gravity="0 0 -9.81" noslip_iterations="0"/>
+  
+  <worldbody>
+    <body name="rear_frame" pos="0 0 0.3">
+      <freejoint name="root"/>
+      <inertial pos="0.3 0 0.6" mass="85" fullinertia="9.2 11 2.8 0 -2.4 0"/>
+      <geom type="capsule" fromto="0 0 0 0.9862781063 0 0.05" size="0.02" contype="0" conaffinity="0" group="1" rgba="0.3 0.3 0.35 1"/>
+      <geom type="sphere" pos="0.3 0 0.6" size="0.12" contype="0" conaffinity="0" group="1" rgba="0.2 0.45 0.8 0.6"/>
+      <body name="rear_wheel" pos="0 0 0">
+        <joint name="rear_hub" type="hinge" axis="0 1 0"/>
+        <inertial pos="0 0 0" mass="2" fullinertia="0.0603 0.12 0.0603 0 0 0"/>
+        <geom name="rear_tire" type="ellipsoid" size="0.3 0.01 0.3" rgba="0.1 0.1 0.1 1" friction="2.0 0 0" condim="3" solref="0.002 1" solimp="0.95 0.99 0.001 0.5 2"/>
+      </body>
+      <body name="front_frame" pos="0.9862781063 0 0.05">
+        <joint name="steer" type="hinge" axis="0.3090169944 0 -0.9510565163"/>
+        <inertial pos="-0.08627810632 0 0.35" mass="4" fullinertia="0.05892 0.06 0.00708 0 0.00756 0"/>
+        <geom type="capsule" fromto="-0.1390576475 -0 0.4279754323 0.03372189368 0 0" size="0.015" contype="0" conaffinity="0" group="1" rgba="0.8 0.4 0.2 1"/>
+        <body name="front_wheel" pos="0.03372189368 0 0">
+          <joint name="front_hub" type="hinge" axis="0 1 0"/>
+          <inertial pos="0 0 0" mass="3" fullinertia="0.1405 0.28 0.1405 0 0 0"/>
+          <geom name="front_tire" type="ellipsoid" size="0.35 0.01 0.35" rgba="0.1 0.1 0.1 1" friction="2.0 0 0" condim="3" solref="0.002 1" solimp="0.95 0.99 0.001 0.5 2"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="rear_drive" joint="rear_hub" kv="200"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,32 @@
+[project]
+name = "bicycle-il"
+version = "0.1.0"
+description = "Autonomous riderless bicycle: imitation learning + RL hands-on project"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "namduhus", email = "kndh2914@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.8",
+    "mujoco>=4.0.1",
+    "numpy>=1.26",
+    "pyproj>=3.8.0",
+    "pyyaml>=6.0",
+    "scipy>=1.11",
+    "torch>=2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+# isaac/tests는 Isaac Lab이 설치된 GPU 서버에서만 돈다
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+sdd_config: configs/sdd.yaml
+ctv_config: configs/ctv.yaml
+split:
+  test_scene: hyang
+rule:
+  pedestrian_radius_m: 6.0
+  pedestrian_half_angle_deg: 15.0
+  min_lateral_deviation_m: 1.0

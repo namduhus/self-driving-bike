@@ -1,0 +1,99 @@
+name: sdd_eda
+stage: preparation
+data:
+  root: data/raw/OpenTraj/datasets/SDD
+  scales: data/raw/OpenTraj/datasets/SDD/estimated_scales.yaml
+  exclude:
+  - hyang/video13
+  - hyang/video14
+  - quad/video3
+  fps: 30.0
+  max_gap_frames: 15
+smoothing:
+  window_s: 1.0
+  order: 3
+  min_speed_m_s: 0.3
+  sensitivity_windows_s:
+  - 1.0
+  - 2.0
+  - 3.0
+quality:
+  id_switch_speed_m_s:
+    Pedestrian: 4.0
+    Biker: 15.0
+    Skater: 10.0
+    Cart: 15.0
+    Car: 20.0
+    Bus: 20.0
+  id_switch_span_s: 0.33
+  stop_speed_m_s: 0.5
+scale_check:
+  ped_speed_band_m_s:
+  - 1.0
+  - 1.8
+  moving_min_m_s: 0.3
+feasibility:
+  kappa_max_per_m: 0.5
+  phi_max_deg: 20.0
+  v_min_m_s: 1.5
+windows:
+  hz: 4.0
+  past: 8
+  future: 20
+  stride: 4
+  goal_s:
+  - 5.0
+  - 10.0
+  neighbor_radius_m: 10.0
+  n_neighbors: 8
+  sector_radius_m: 5.0
+  sector_half_angle_deg: 60.0
+  seed: 0
+  output_dir: data/processed/sdd_v2
+map:
+  res_m: 0.25
+  dilate_m: 0.75
+  quality_build_fraction: 0.5
+  crop:
+    front_m: 16.0
+    back_m: 8.0
+    side_m: 12.0
+    hw:
+    - 96
+    - 96
+split:
+  test_fraction_target: 0.2
+multimodality:
+  use_map: false
+  inputs:
+  - past
+  - ego_state
+  - goal
+  - neighbors
+  hidden:
+  - 256
+  - 256
+  - 256
+  gmm_modes: 5
+  epochs: 300
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.0001
+  val_video_fraction: 0.15
+  seeds:
+  - 0
+  - 1
+  - 2
+  collision_radius_m: 0.6
+multimodality_checks:
+  k_sweep:
+  - 1
+  - 2
+  - 3
+  - 5
+  - 8
+  seeds:
+  - 0
+  - 1
+  - 2
+  oracle_speed: true

@@ -1,0 +1,34 @@
+{
+  "target": {
+    "windows": 70,
+    "clips": 49,
+    "tracks": 60,
+    "overlap_groups": 60,
+    "recorded_crossed": 59,
+    "any_same_clear": 58,
+    "opposite_only_observed": 1,
+    "no_comparable_clear": 11,
+    "best_clear_forward_error_larger": 44,
+    "best_same_clear_median_abs_difference": {
+      "time_s": 0.11438730009642506,
+      "speed_m_s": 0.6143611077861779,
+      "lateral_m": 0.19754452355217444
+    }
+  },
+  "comparison": {
+    "windows": 152,
+    "clips": 85,
+    "tracks": 118,
+    "overlap_groups": 118,
+    "recorded_crossed": 112,
+    "any_same_clear": 110,
+    "opposite_only_observed": 0,
+    "no_comparable_clear": 42,
+    "best_clear_forward_error_larger": 84,
+    "best_same_clear_median_abs_difference": {
+      "time_s": 0.07925162617858839,
+      "speed_m_s": 0.22482680035261582,
+      "lateral_m": 0.17529994998698195
+    }
+  }
+}

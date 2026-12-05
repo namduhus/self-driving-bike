@@ -1,0 +1,13 @@
+student:
+  variant: S3-GRU-vib
+  checkpoint: models/self-driving-bike-gru-controller/student_policy.pt
+  expect:
+    experiment: bicycle_distill_kit2_S3-GRU-vib
+    sha256_prefix: 667860e2ade5872c
+teacher:
+  checkpoint: private/teacher/model_1398.pt
+  expect:
+    seed: 1
+    experiment: bicycle_path_kit2
+    sha256_prefix: 4af52b1537c4691c
+v_max_cap_m_s: 4.5

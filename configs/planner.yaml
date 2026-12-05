@@ -1,0 +1,14 @@
+run: models/self-driving-bike-flow-planner
+train_set: sim
+variant: sim_map
+seed: 2
+select: densest
+densest_k: 5
+sampling:
+  n_samples: 20
+  steps: 10
+loop_select:
+  select: cost
+  safe_m: 1.0
+  clear_horizon_s: 3.0
+  max_off_map: 0.1
